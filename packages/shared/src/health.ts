@@ -6,3 +6,7 @@ export const healthResponseSchema = z.object({
 });
 
 export type HealthResponse = z.infer<typeof healthResponseSchema>;
+
+export const healthResponseJsonSchema = z.toJSONSchema(healthResponseSchema, {
+  target: "openapi-3.0",
+});
